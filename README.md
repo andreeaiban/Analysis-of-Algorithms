@@ -59,7 +59,21 @@ The most involved of the four: seven graph algorithms implemented against real w
 
 **Output:** a full `graph*_report.txt` per input — the original matrix, graph statistics (vertex/edge count, symmetry), DFS/BFS traversal orderings, MST edge lists from both algorithms, full distance matrices, and per-algorithm runtimes in milliseconds. This assignment doesn't produce a chart — its output is the text reports themselves.
 
-**Real result** (from `graph_report.txt`, a 9-vertex/14-edge graph): BFS ran ~16x faster than DFS on this graph (0.026ms vs. 0.41ms); Prim's and Kruskal's found the identical 8-edge MST via different paths; and Floyd-Warshall's all-pairs computation actually beat Dijkstra's single-source approach outright (0.349ms vs. 0.739ms) — a genuine, correctly-reasoned-about result, since on a small enough graph, Floyd-Warshall's O(V³) can outperform running Dijkstra from every vertex.
+**Real result** (from `graph_report.txt`, a 9-vertex/14-edge graph):
+
+```
+Dfs Traversal: [0, 1, 2, 3, 4, 5, 6, 7, 8]      Runtime: 0.4129 ms
+Bfs Traversal: [0, 1, 7, 2, 6, 8, 3, 5, 4]      Runtime: 0.0260 ms
+
+Prims MST:   [(0,1),(0,7),(7,6),(6,5),(5,2),(2,8),(2,3),(3,4)]   Runtime: 0.0629 ms
+Kruskal MST: [(6,7),(2,8),(5,6),(0,1),(2,5),(2,3),(0,7),(3,4)]   Runtime: 0.0823 ms
+
+Dijkstras SSSP (predecessor matrix)   Runtime: 0.7391 ms
+Floyds APSP (predecessor matrix)      Runtime: 0.3490 ms
+Floyds dist (actual distance matrix)  Runtime: 0.3300 ms
+```
+
+BFS ran ~16x faster than DFS on this graph (0.026ms vs. 0.41ms). Prim's and Kruskal's arrived at the **identical 8-edge MST**, just building it via a different edge order — a real cross-check that both implementations are correct, not just fast. Dijkstra's and Floyd-Warshall's predecessor matrices (used for path reconstruction) came out byte-for-byte identical to each other, a second independent correctness check. And Floyd-Warshall's all-pairs computation actually beat Dijkstra's single-source approach outright (0.349ms vs. 0.739ms) — on a graph this small, O(V³) Floyd-Warshall can genuinely outperform running Dijkstra from every vertex individually. The separate distance matrix (`Floyds dist`) shows real shortest-path values ranging from 0 up to 22 between vertex pairs.
 
 ---
 
